@@ -31,25 +31,26 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 p-8 max-w-5xl mx-auto font-sans text-gray-800">
-      <header className="mb-8 text-center">
+    // print:* evita el margen doble y una página en blanco por min-h-screen al exportar el PDF
+    <div className="min-h-screen bg-slate-50 p-8 max-w-5xl mx-auto font-sans text-gray-800 print:min-h-0 print:p-0 print:max-w-none print:bg-white">
+      <header className="mb-8 text-center print:mb-4">
         <h1 className="text-3xl font-bold text-blue-900 flex items-center justify-center gap-2">
           <Activity className="w-8 h-8" />
           Diagnóstico Telemétrico GPS
         </h1>
-        <p className="text-gray-500 mt-2">Sube el reporte de recorrido para analizar fallos de hardware</p>
+        <p className="text-gray-500 mt-2 print:hidden">Sube el reporte de recorrido para analizar fallos de hardware</p>
       </header>
 
       {!reporte ? (
-        <Uploader 
-          onFileUpload={handleFileUpload} 
-          loading={loading} 
-          error={error} 
+        <Uploader
+          onFileUpload={handleFileUpload}
+          loading={loading}
+          error={error}
         />
       ) : (
-        <Dashboard 
-          reporte={reporte} 
-          onReset={() => setReporte(null)} 
+        <Dashboard
+          reporte={reporte}
+          onReset={() => setReporte(null)}
         />
       )}
     </div>
